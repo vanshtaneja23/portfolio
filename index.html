@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
-    <link rel="stylesheet" href="./assets/css/station.css?v=14" />
+    <link rel="stylesheet" href="./assets/css/station.css?v=15" />
     <script>
       // No WebGL2: go straight to the simple view.
       (function () {
@@ -161,7 +161,12 @@
       <section class="panel" id="oss" data-module="oss" style="--c:#b48cff" hidden>
         <p class="eyebrow">Module 03 · Comms array</p>
         <h2>Open source</h2>
-        <p class="why">The dish sends code out to other people's projects. These two transmissions were received and merged.</p>
+        <p class="why">The dish sends code out to other people's projects. These three transmissions were received and merged.</p>
+        <a class="pr" href="https://github.com/a2aproject/a2a-python/pull/1528" target="_blank" rel="noopener">
+          <span class="pr-tag">● merged · Nov 2026</span>
+          <b>a2aproject/a2a-python #1528</b>
+          <span>The official Agent2Agent Python SDK crashed with a bare ModuleNotFoundError on a base install. I guarded the optional Starlette imports so users get the real "install a2a-sdk[http-server]" message, with a test.</span>
+        </a>
         <a class="pr" href="https://github.com/simonw/llm/pull/1622" target="_blank" rel="noopener">
           <span class="pr-tag">● merged · Sep 2026</span>
           <b>simonw/llm #1622</b>
@@ -191,6 +196,11 @@
         <p class="eyebrow">Module 05 · Observatory</p>
         <h2>Skills</h2>
         <p class="why">The instruments I point at problems. The telescope is aimed at the pulsar for a reason: I like systems you can measure.</p>
+        <div class="cert">
+          <p class="eyebrow">Certified</p>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p class="links"><a class="link" href="https://www.credly.com/badges/b2231254-9a97-49aa-8c9c-cd6a80911159/linked_in_profile" target="_blank" rel="noopener">Credly badge ↗</a><a class="link" href="./assets/images/AWS%20Certified%20Cloud%20Practitioner%20certificate.pdf" target="_blank" rel="noopener">Certificate PDF ↗</a></p>
+        </div>
         <div class="chips">
           <p class="eyebrow">Languages</p>
           <p><span>Python</span><span>Java</span><span>TypeScript</span><span>Go</span><span>C#</span><span>SQL</span></p>
@@ -201,7 +211,6 @@
         </div>
         <dl class="meta">
           <div><dt>Education</dt><dd>BSc Computing Science (AI), University of Alberta · Expected Dec 2027</dd></div>
-          <div><dt>Certified</dt><dd><a class="link" href="https://www.credly.com/badges/b2231254-9a97-49aa-8c9c-cd6a80911159/linked_in_profile" target="_blank" rel="noopener">AWS Certified Cloud Practitioner ↗</a></dd></div>
         </dl>
       </section>
 
