@@ -25,12 +25,7 @@ body.dragging #stage canvas { cursor: grabbing; }
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
   background: #000; transition: opacity 1.2s var(--ease), visibility 1.2s;
 }
-@property --hole { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.boot {
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - 10%), #000 var(--hole));
-  mask: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - 10%), #000 var(--hole));
-}
-.boot.gone { --hole: 160%; opacity: 0; visibility: hidden; transition: --hole 1.5s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.6s 0.9s, visibility 1.5s; }
+.boot.gone { opacity: 0; visibility: hidden; transform: scale(1.08); filter: blur(6px); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease), filter 0.9s, visibility 0s 1.2s; }
 .boot-inner { text-align: center; padding: 24px; }
 .boot-kicker, .hero-kicker, .eyebrow {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute);
