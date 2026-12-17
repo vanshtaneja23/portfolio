@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Vansh Taneja — software engineer. Computing Science (AI) at the University of Alberta. Backend systems, data pipelines and applied ML. Seeking Summer 2027 internships."
@@ -18,283 +18,232 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://vansh-portfolio-zhib.onrender.com/assets/images/og-cover.png" />
     <title>Vansh Taneja — Software Engineer</title>
-    <link rel="stylesheet" href="./assets/css/cinema.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="stylesheet" href="./assets/css/station.css?v=14" />
+    <script>
+      // No WebGL2: go straight to the simple view.
+      (function () {
+        var ok = false;
+        try { var c = document.createElement("canvas"); ok = !!(window.WebGL2RenderingContext && c.getContext("webgl2")); } catch (e) {}
+        if (!ok) location.replace("./journey.html");
+      })();
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
 
   <body>
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="progress" aria-hidden="true"><span></span></div>
-    <div class="obj" aria-hidden="true"><p class="obj-name"></p><p class="obj-dist"></p><p class="obj-why"></p><p class="obj-fact"></p></div>
+    <div id="stage" aria-hidden="true"></div>
 
+    <!-- BOOT -->
+    <div class="boot" role="status">
+      <div class="boot-inner">
+        <p class="boot-kicker">Software Engineer · University of Alberta</p>
+        <h1 class="boot-name"><span>Vansh</span> <span>Taneja</span></h1>
+        <canvas class="boot-trace" width="420" height="60" aria-hidden="true"></canvas>
+        <div class="boot-bar" aria-hidden="true"><i></i></div>
+        <p class="boot-status">Spinning up the pulsar… <b data-boot-pct>0</b>%</p>
+        <ul class="boot-log" aria-hidden="true"></ul>
+        <button class="boot-enter" type="button" disabled>Enter the station</button>
+        <button class="boot-sound" type="button" data-sound-toggle aria-pressed="true"><i></i><span data-sound-label>Sound on</span></button>
+        <a class="boot-simple" href="./journey.html">or read the simple version →</a>
+      </div>
+    </div>
+
+    <!-- HUD -->
     <header class="bar">
-      <a class="bar-name" href="#top">Vansh Taneja</a>
-      <nav class="bar-nav" aria-label="Sections">
-        <a href="#ion">ION</a>
-        <a href="#work">Projects</a>
-        <a href="#oss">Open source</a>
-        <a href="#experience">Experience</a>
-      </nav>
-      <a class="bar-cta" href="#contact">Contact</a>
+      <button class="bar-name" type="button" data-home>Vansh Taneja</button>
+      <div class="bar-right">
+        <button class="bar-sound" type="button" data-sound-toggle aria-pressed="true" title="Sound"><i></i><i></i><i></i><i></i></button>
+        <a class="bar-link" href="./journey.html">Simple view</a>
+        <button class="bar-cta" type="button" data-open="contact">Contact</button>
+      </div>
     </header>
 
-    <main>
-      <!-- HERO -->
-      <section class="scene scene-hero" id="top" data-shape="pulsar" data-hue="228" data-obj="" data-len="2">
-        <div class="pin">
-          <p class="hero-kicker" data-fx="fade-out">Software Engineer · University of Alberta</p>
-          <h1 class="hero-name" data-fx="hero-name"><span>Vansh</span><span>Taneja</span></h1>
-          <div class="hero-after" data-fx="hero-after">
-            <p class="hero-line">Systems that <em>hold up under load.</em></p>
-            <p class="status"><i></i>Seeking Summer 2027 internships · graduating Dec 2027</p>
-          </div>
-          <aside class="psr" data-fx="fade-out" aria-label="About the pulsar">
-            <p class="psr-tag"><i></i>Vela Pulsar · neutron star</p>
-            <p class="psr-dist">~1,000 light-years away</p>
-            <dl class="psr-stats">
-              <div><dt>Rotations</dt><dd data-psr="rot">0</dd></div>
-              <div><dt>Period</dt><dd data-psr="period">—</dd></div>
-              <div><dt>Pulses</dt><dd data-psr="pulses">0</dd></div>
-            </dl>
-            <canvas class="psr-trace" width="240" height="44" aria-hidden="true"></canvas>
-            <p class="psr-note">The real one spins 11 times a second (slowed 34× here), and its pulses arrive on time, every time. That's the bar I set for my systems: p99 under 14 ms, no double-counted writes, and pipelines that fail loudly instead of lying.</p>
-          </aside>
-          <p class="scroll-cue" data-fx="fade-out">Scroll</p>
+    <div class="hero">
+      <p class="hero-kicker">Software Engineer · University of Alberta</p>
+      <h2 class="hero-name">Vansh<br />Taneja</h2>
+      <p class="hero-line">Systems that <em>hold up under load.</em></p>
+      <p class="status"><i></i>Seeking Summer 2027 internships · graduating Dec 2027</p>
+      <p class="hint">Drag to look around · click a glowing module</p>
+    </div>
+
+    <aside class="psr" aria-label="Pulsar readout">
+      <p class="psr-tag"><i></i>Vela Pulsar · ~1,000 light-years</p>
+      <dl class="psr-stats">
+        <div><dt>Rotations</dt><dd data-psr="rot">0</dd></div>
+        <div><dt>Period</dt><dd>2.99 s</dd></div>
+        <div><dt>Pulses</dt><dd data-psr="pulses">0</dd></div>
+      </dl>
+      <canvas class="psr-trace" width="200" height="34" aria-hidden="true"></canvas>
+    </aside>
+
+    <div class="tags" aria-hidden="true"></div>
+    <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><p class="reticle-label"><b></b><span></span></p></div>
+
+    <nav class="dock" aria-label="Station modules">
+      <button type="button" data-open="ion"><i style="--c:#6fd3ff"></i>ION</button>
+      <button type="button" data-open="projects"><i style="--c:#ff9a4a"></i>Projects</button>
+      <button type="button" data-open="oss"><i style="--c:#b48cff"></i>Open source</button>
+      <button type="button" data-open="experience"><i style="--c:#ffc27a"></i>Experience</button>
+      <button type="button" data-open="skills"><i style="--c:#9fe8ff"></i>Skills</button>
+      <button type="button" data-open="contact"><i style="--c:#5dffa8"></i>Contact</button>
+    </nav>
+
+    <!-- PANELS -->
+    <main class="panels">
+      <section class="panel" id="ion" data-module="ion" style="--c:#6fd3ff" hidden>
+        <p class="eyebrow">Module 01 · Command deck</p>
+        <h2>ION</h2>
+        <p class="why">The deck everything on this station reports to. ION is what Waste Services runs its certifications from.</p>
+        <p class="lede">A production certification-tracking platform for City of Edmonton Waste Services Training. It replaced spreadsheet tracking of operator certifications, assessments and level-up paths.</p>
+        <dl class="meta">
+          <div><dt>Owned</dt><dd>Front-end UI module and the relational data model</dd></div>
+          <div><dt>Stack</dt><dd>OutSystems 11 · SQL · JavaScript · CSS</dd></div>
+        </dl>
+        <div class="cards">
+          <article><p class="eyebrow">01 · Access control</p><h3>Supervisors see only their own crews.</h3><p>Permissions cascade down a parent→child work-area tree in a relational model I designed.</p></article>
+          <article><p class="eyebrow">02 · Automation</p><h3>Certification in, competency path out.</h3><p>Finishing a course auto-creates the learner's path, with duplicate guards per work area.</p></article>
+          <article><p class="eyebrow">03 · Debugging</p><h3>Repeat saves made duplicates.</h3><p>I traced it to a save path that never kept the new record's <code>Id</code>, and fixed it.</p></article>
         </div>
+        <p class="note">Rehired by Waste Services for Jan–Apr 2027.</p>
       </section>
 
-      <!-- MANIFESTO -->
-      <section class="scene" data-shape="solar" data-hue="42" data-obj="The Solar System|8.3 light-minutes to the Sun|The Sun and 8 planets, 4.6 billion years old. Inner planets orbit fastest.|Held together by a force you can't see, like the retries and checks behind software that just works." data-len="1.5">
-        <div class="pin pin-center">
-          <p class="manifesto" data-fx="words">
-            I care about the part nobody sees. The retry that doesn't double-count.
-            The pipeline that fails loudly instead of lying.
-          </p>
-        </div>
+      <section class="panel" id="projects" data-module="projects" style="--c:#ff9a4a" hidden>
+        <p class="eyebrow">Module 02 · Cargo bay</p>
+        <h2>Projects</h2>
+        <p class="why">Everything I've built and shipped, racked and labelled. Each glowing container out there is one of these.</p>
+        <article class="proj" data-proj="leaderboard" style="--c:#ff8a3d">
+          <p class="stack">Java 21 · Spring Boot · gRPC · Postgres · Redis</p>
+          <h3>leaderboard-service</h3>
+          <ul class="figures"><li><b>~8K</b><span>writes/s</span></li><li><b>~18K</b><span>reads/s</span></li><li><b>&lt;14ms</b><span>p99</span></li></ul>
+          <p>Idempotent writes survive 1,000 concurrent submissions without double-counting. Redis rebuilds from Postgres in under 60 s. 51 Testcontainers tests.</p>
+          <a class="link" href="https://github.com/vanshtaneja23/leaderboard-service" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="proj" data-proj="contract" style="--c:#5aa8ff">
+          <p class="stack">Python · Ollama · pgvector · LLM evals</p>
+          <h3>contract-qa-eval</h3>
+          <ul class="figures"><li><b>27→18%</b><span>confidently wrong</span></li><li><b>120</b><span>CUAD questions</span></li></ul>
+          <p>A verifier checks every cited quote at its exact offsets and holds back answers that fail. Three local LLMs benchmarked with bootstrap CIs.</p>
+          <a class="link" href="https://github.com/vanshtaneja23/contract-qa-eval" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="proj" data-proj="dqn" style="--c:#ffd166">
+          <p class="stack">Python · PyTorch · Gymnasium</p>
+          <h3>dqn-carracing</h3>
+          <ul class="figures"><li><b>783</b><span>± 128, 20 episodes</span></li><li><b>915</b><span>best episode</span></li></ul>
+          <p>A CNN Q-network trained from pixels. I caught an earlier run silently training on a mock environment and fixed 4 bugs that only showed up on the real one.</p>
+          <a class="link" href="https://github.com/vanshtaneja23/dqn-carracing" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="proj" data-proj="neural" style="--c:#ff6ad5">
+          <p class="stack">JavaScript · React · Canvas</p>
+          <h3>Neural Playground</h3>
+          <p>A neural net that trains live in your browser, with backprop and SGD written by hand and zero ML libraries.</p>
+          <p class="links"><a class="link" href="https://vanshtaneja23.github.io/neuralplayground/" target="_blank" rel="noopener">Live demo ↗</a><a class="link" href="https://github.com/vanshtaneja23/neuralplayground" target="_blank" rel="noopener">Repo ↗</a></p>
+        </article>
+        <p class="eyebrow sub">Also built</p>
+        <ul class="more">
+          <li><a href="https://github.com/vanshtaneja23/sales-data-pipeline" target="_blank" rel="noopener"><b>sales-data-pipeline</b><span>Airflow · dbt · pgvector</span></a><em>1M+ store-days, 33 dbt tests, 0.82 on the RAG eval.</em></li>
+          <li><a href="https://github.com/vanshtaneja23/Aether" target="_blank" rel="noopener"><b>Aether</b><span>Go · Kafka · gRPC</span></a><em>Event-driven logistics platform.</em></li>
+          <li><b>SocialDistribution</b><span>Django · DRF · team project</span><em>Federated social node, 28 endpoints. I owned auth, visibility and integration.</em></li>
+          <li><b>Tartan Smart Home</b><span>Java · CMPUT 402 · 4-person team</span><em>Owned CI/CD, rollback script, JaCoCo and 6 test suites.</em></li>
+          <li><a href="https://github.com/CMPUT301F25zenith0/zenith0-connect" target="_blank" rel="noopener"><b>Event Lottery</b><span>Android · Firebase · 6-person team</span></a><em>Real-time event lottery app.</em></li>
+        </ul>
       </section>
 
-      <!-- NUMBERS -->
-      <section class="scene" data-shape="sgra" data-hue="28" data-obj="Sagittarius A*|26,000 light-years away|The black hole at the Milky Way's centre, about 4 million times the Sun's mass.|No one has seen it directly. We know it's there from precise numbers. That's how I prove my work too." data-len="2.6">
-        <div class="pin pin-center">
-          <div class="stats" data-fx="stats">
-            <div class="stat">
-              <b>~18K</b>
-              <span>reads per second on one instance, p99 under 14 ms.<br /><small>leaderboard-service</small></span>
-            </div>
-            <div class="stat">
-              <b>27→18%</b>
-              <span>confidently wrong answers, after a quote-checking verifier.<br /><small>contract-qa-eval</small></span>
-            </div>
-            <div class="stat">
-              <b>783</b>
-              <span>CarRacing-v3 score (± 128 over 20 episodes), up from −47.<br /><small>dqn-carracing</small></span>
-            </div>
-            <div class="stat">
-              <b>2</b>
-              <span>merged PRs in open-source LLM tooling.<br /><small>simonw/llm · gptme</small></span>
-            </div>
-          </div>
-        </div>
+      <section class="panel" id="oss" data-module="oss" style="--c:#b48cff" hidden>
+        <p class="eyebrow">Module 03 · Comms array</p>
+        <h2>Open source</h2>
+        <p class="why">The dish sends code out to other people's projects. These two transmissions were received and merged.</p>
+        <a class="pr" href="https://github.com/simonw/llm/pull/1622" target="_blank" rel="noopener">
+          <span class="pr-tag">● merged · Sep 2026</span>
+          <b>simonw/llm #1622</b>
+          <span>A CI test that fails on any undeclared import, for a 12k-star LLM CLI.</span>
+        </a>
+        <a class="pr" href="https://github.com/gptme/gptme/pull/3901" target="_blank" rel="noopener">
+          <span class="pr-tag">● merged · Sep 2026</span>
+          <b>gptme/gptme #3901</b>
+          <span>Fixed CLI entry points that crashed on a plain install. Merged in about 3 hours.</span>
+        </a>
       </section>
 
-      <!-- ION (horizontal) -->
-      <section class="scene scene-ion" id="ion" data-shape="constellation" data-hue="205" data-obj="A constellation|Its stars: tens to thousands of light-years away|Stars linked into a pattern, like ION's work-area tree.|Scattered stars only make sense once they're linked. ION links supervisors, crews and certifications into one tree." data-len="3">
-        <div class="pin">
-          <div class="h-track" data-fx="htrack">
-            <article class="panel panel-intro">
-              <p class="eyebrow">Case study · City of Edmonton</p>
-              <h2>ION</h2>
-              <p class="lede">
-                A production certification-tracking platform for Waste Services
-                Training. It replaced spreadsheet tracking of operator
-                certifications, assessments and level-up paths.
-              </p>
-              <dl class="meta">
-                <div><dt>Owned</dt><dd>Front-end UI module and the relational data model</dd></div>
-                <div><dt>Stack</dt><dd>OutSystems 11 · SQL · JavaScript · CSS</dd></div>
-              </dl>
-            </article>
-            <article class="panel">
-              <p class="eyebrow">01 · Access control</p>
-              <h3>Supervisors see only their own crews.</h3>
-              <p>Permissions cascade down a parent→child work-area tree in a relational model I designed.</p>
-            </article>
-            <article class="panel">
-              <p class="eyebrow">02 · Automation</p>
-              <h3>Certification in, competency path out.</h3>
-              <p>Finishing a course auto-creates the learner's path, with duplicate guards per work area.</p>
-            </article>
-            <article class="panel">
-              <p class="eyebrow">03 · Debugging</p>
-              <h3>Repeat saves made duplicates.</h3>
-              <p>I traced it to a save path that never kept the new record's <code>Id</code>, and fixed it.</p>
-              <p class="note">Rehired by Waste Services for Jan–Apr 2027.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <div id="work" class="chapter">
-        <p class="eyebrow">Selected work</p>
-        <h2 class="chapter-title" data-fx="rise">Built, measured, shipped.</h2>
-      </div>
-
-      <section class="scene scene-project" data-shape="ton618" data-hue="18" data-obj="TON 618|~10.8 billion light-years away|One of the most massive black holes known: tens of billions of times the Sun's mass.|Built for extreme scale: nothing nearby pulls in more. leaderboard-service handles ~18K reads a second on one box." data-len="1.6">
-        <div class="pin">
-          <article class="project" data-fx="project">
-            <p class="eyebrow">Java 21 · Spring Boot · gRPC · Postgres · Redis</p>
-            <h3>leaderboard-service</h3>
-            <ul class="figures">
-              <li><b>~8K</b><span>writes/s</span></li>
-              <li><b>~18K</b><span>reads/s</span></li>
-              <li><b>&lt;14ms</b><span>p99</span></li>
-            </ul>
-            <p>Idempotent writes survive 1,000 concurrent submissions without double-counting. Redis rebuilds from Postgres in under 60 s. 51 Testcontainers tests.</p>
-            <a class="link" href="https://github.com/vanshtaneja23/leaderboard-service" target="_blank" rel="noopener">View repo ↗</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="scene scene-project" data-shape="andromeda" data-hue="215" data-obj="Andromeda (M31)|2.5 million light-years away|The nearest large galaxy, with about 1 trillion stars.|Astronomers argued about it for years until careful measurement settled it. contract-qa-eval checks every quote before trusting an answer." data-len="1.6">
-        <div class="pin">
-          <article class="project" data-fx="project">
-            <p class="eyebrow">Python · Ollama · pgvector · LLM evals</p>
-            <h3>contract-qa-eval</h3>
-            <ul class="figures">
-              <li><b>27→18%</b><span>confidently wrong</span></li>
-              <li><b>120</b><span>CUAD questions</span></li>
-            </ul>
-            <p>A verifier checks every cited quote at its exact offsets and holds back answers that fail. Three local LLMs benchmarked with bootstrap CIs.</p>
-            <a class="link" href="https://github.com/vanshtaneja23/contract-qa-eval" target="_blank" rel="noopener">View repo ↗</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="scene scene-project" data-shape="saturn" data-hue="40" data-obj="Saturn|~80 light-minutes away|Rings about 280,000 km wide but often only tens of metres thick.|Billions of ring pieces, each on its own precise lap. My agent learned to keep its laps on the track." data-len="1.6">
-        <div class="pin">
-          <article class="project" data-fx="project">
-            <p class="eyebrow">Python · PyTorch · Gymnasium</p>
-            <h3>dqn-carracing</h3>
-            <ul class="figures">
-              <li><b>783</b><span>± 128, 20 episodes</span></li>
-              <li><b>915</b><span>best episode</span></li>
-            </ul>
-            <p>A CNN Q-network trained from pixels. I caught an earlier run silently training on a mock environment and fixed 4 bugs that only showed up on the real one.</p>
-            <a class="link" href="https://github.com/vanshtaneja23/dqn-carracing" target="_blank" rel="noopener">View repo ↗</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="scene scene-project" data-shape="nebula" data-hue="320" data-obj="Orion Nebula|1,344 light-years away|A stellar nursery where new stars are forming right now.|Stars form here from nothing but gas and gravity. Neural Playground grows a network from scratch, with zero ML libraries." data-len="1.6">
-        <div class="pin">
-          <article class="project" data-fx="project">
-            <p class="eyebrow">JavaScript · React · Canvas</p>
-            <h3>Neural Playground</h3>
-            <p>A neural net that trains live in your browser, with backprop and SGD written by hand and zero ML libraries.</p>
-            <div class="links">
-              <a class="link" href="https://vanshtaneja23.github.io/neuralplayground/" target="_blank" rel="noopener">Live demo ↗</a>
-              <a class="link" href="https://github.com/vanshtaneja23/neuralplayground" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="more" data-fx="rise">
-        <div class="more-row">
-          <a href="https://github.com/vanshtaneja23/sales-data-pipeline" target="_blank" rel="noopener"><b>sales-data-pipeline</b><span>Airflow · dbt · pgvector</span><em>1M+ store-days, 33 dbt tests, 0.82 on the RAG eval.</em></a>
-          <a href="https://github.com/vanshtaneja23/Aether" target="_blank" rel="noopener"><b>Aether</b><span>Go · Kafka · gRPC</span><em>Event-driven logistics platform.</em></a>
-          <div><b>SocialDistribution</b><span>Django · DRF · team project</span><em>Federated social node, 28 endpoints. I owned auth, visibility and integration.</em></div>
-          <div><b>Tartan Smart Home</b><span>Java · CMPUT 402 · 4-person team</span><em>Owned CI/CD, rollback script, JaCoCo and 6 test suites.</em></div>
-          <a href="https://github.com/CMPUT301F25zenith0/zenith0-connect" target="_blank" rel="noopener"><b>Event Lottery</b><span>Android · Firebase · 6-person team</span><em>Real-time event lottery app.</em></a>
-        </div>
-      </section>
-
-      <!-- OPEN SOURCE -->
-      <section class="scene scene-oss" id="oss" data-shape="merger" data-hue="265" data-obj="Milky Way + Andromeda|2.5 million light-years apart, closing at ~110 km/s|Predicted to collide and merge in about 4.5 billion years.|Two separate systems becoming one. That's exactly what a merged pull request is." data-len="2">
-        <div class="pin pin-center">
-          <h2 class="giant" data-fx="giant">Merged.</h2>
-          <div class="prs" data-fx="prs">
-            <a class="pr" href="https://github.com/simonw/llm/pull/1622" target="_blank" rel="noopener">
-              <span class="pr-tag">● merged · Sep 2026</span>
-              <b>simonw/llm #1622</b>
-              <span>A CI test that fails on any undeclared import, for a 12k-star LLM CLI.</span>
-            </a>
-            <a class="pr" href="https://github.com/gptme/gptme/pull/3901" target="_blank" rel="noopener">
-              <span class="pr-tag">● merged · Sep 2026</span>
-              <b>gptme/gptme #3901</b>
-              <span>Fixed CLI entry points that crashed on a plain install. Merged in about 3 hours.</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section class="flow" id="experience" data-shape="milkyway" data-hue="220" data-obj="The Milky Way|~100,000 light-years across|Home: 100–400 billion stars. We sit in a minor spiral arm.|Home, and the map of where I've been. Each role is another stop along the same spiral.">
-        <p class="eyebrow">Experience</p>
+      <section class="panel" id="experience" data-module="experience" style="--c:#ffc27a" hidden>
+        <p class="eyebrow">Module 04 · Habitat ring</p>
+        <h2>Experience</h2>
+        <p class="why">Where I've lived and worked. The ring keeps turning; each role is another lap.</p>
         <ol class="timeline">
-          <li data-fx="rise">
-            <span class="when">Jan – Apr 2027 · incoming</span>
-            <h3>Software Developer Co-op · City of Edmonton</h3>
-            <p>Rehired by Waste Services to automate their operator-training program.</p>
-          </li>
-          <li data-fx="rise">
-            <span class="when">May – Dec 2026</span>
-            <h3>Software Developer Co-op · City of Edmonton</h3>
-            <p>Built ION, the certification-tracking platform above.</p>
-          </li>
-          <li data-fx="rise">
-            <span class="when">Oct 2025 – Sep 2026</span>
-            <h3>Co-Founder &amp; Full-Stack Engineer · Nexus</h3>
-            <p>AI customer communications over email, SMS, web and API, with PII kept out of every GPT-4o prompt.</p>
-          </li>
-          <li data-fx="rise">
-            <span class="when">Winter 2026 – Winter 2027</span>
-            <h3>Teaching Assistant · University of Alberta</h3>
-            <p>CMPUT 261 Intro to AI (rehired Fall 2026) and CMPUT 355 Games, Puzzles &amp; Algorithms (Winter 2027). I grade 200+ submissions a week and run office hours.</p>
-          </li>
-          <li data-fx="rise">
-            <span class="when">2023 – 2025</span>
-            <h3>Earlier</h3>
-            <p>Research Assistant at the University of Alberta (resumable SEMrush ETL). Software Developer Intern and Data Science Intern at Vita Actives, remote from Dublin (30% less manual data entry).</p>
-          </li>
+          <li><span class="when">Jan – Apr 2027 · incoming</span><h3>Software Developer Co-op · City of Edmonton</h3><p>Rehired by Waste Services to automate their operator-training program.</p></li>
+          <li><span class="when">May – Dec 2026</span><h3>Software Developer Co-op · City of Edmonton</h3><p>Built ION, the certification-tracking platform on the command deck.</p></li>
+          <li><span class="when">Oct 2025 – Sep 2026</span><h3>Co-Founder &amp; Full-Stack Engineer · Nexus</h3><p>AI customer communications over email, SMS, web and API, with PII kept out of every GPT-4o prompt.</p></li>
+          <li><span class="when">Winter 2026 – Winter 2027</span><h3>Teaching Assistant · University of Alberta</h3><p>CMPUT 261 Intro to AI (rehired Fall 2026) and CMPUT 355 Games, Puzzles &amp; Algorithms (Winter 2027). I grade 200+ submissions a week and run office hours.</p></li>
+          <li><span class="when">2023 – 2025</span><h3>Earlier</h3><p>Research Assistant at the University of Alberta (resumable SEMrush ETL). Software Developer Intern and Data Science Intern at Vita Actives, remote from Dublin (30% less manual data entry).</p></li>
         </ol>
       </section>
 
-      <!-- SKILLS -->
-      <section class="flow skills" data-shape="universe" data-hue="250" data-obj="The observable universe|46.5 billion light-years to the edge|Galaxies strung along a cosmic web, 93 billion light-years across.|Everything we can see from here, and the edge keeps moving out. Same with these tools.">
-        <div class="rows">
-          <div class="row" data-dir="1"><span>Python</span><span>Java</span><span>TypeScript</span><span>Go</span><span>C#</span><span>SQL</span><span>Python</span><span>Java</span><span>TypeScript</span></div>
-          <div class="row" data-dir="-1"><span>Spring Boot</span><span>FastAPI</span><span>Django</span><span>gRPC</span><span>Kafka</span><span>Next.js</span><span>Spring Boot</span><span>FastAPI</span></div>
-          <div class="row" data-dir="1"><span>PostgreSQL</span><span>Redis</span><span>Airflow</span><span>dbt</span><span>PyTorch</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>PostgreSQL</span></div>
+      <section class="panel" id="skills" data-module="skills" style="--c:#9fe8ff" hidden>
+        <p class="eyebrow">Module 05 · Observatory</p>
+        <h2>Skills</h2>
+        <p class="why">The instruments I point at problems. The telescope is aimed at the pulsar for a reason: I like systems you can measure.</p>
+        <div class="chips">
+          <p class="eyebrow">Languages</p>
+          <p><span>Python</span><span>Java</span><span>TypeScript</span><span>Go</span><span>C#</span><span>SQL</span></p>
+          <p class="eyebrow">Frameworks</p>
+          <p><span>Spring Boot</span><span>FastAPI</span><span>Django</span><span>gRPC</span><span>Kafka</span><span>Next.js</span></p>
+          <p class="eyebrow">Data, ML &amp; infra</p>
+          <p><span>PostgreSQL</span><span>Redis</span><span>Airflow</span><span>dbt</span><span>PyTorch</span><span>AWS</span><span>Docker</span><span>Kubernetes</span></p>
         </div>
-        <div class="edu" data-fx="rise">
-          <div>
-            <p class="eyebrow">Education</p>
-            <p>BSc Computing Science (AI), University of Alberta<br />Expected Dec 2027</p>
-          </div>
-          <div>
-            <p class="eyebrow">Certification</p>
-            <p><a class="link" href="https://www.credly.com/badges/b2231254-9a97-49aa-8c9c-cd6a80911159/linked_in_profile" target="_blank" rel="noopener">AWS Certified Cloud Practitioner ↗</a></p>
-          </div>
-        </div>
+        <dl class="meta">
+          <div><dt>Education</dt><dd>BSc Computing Science (AI), University of Alberta · Expected Dec 2027</dd></div>
+          <div><dt>Certified</dt><dd><a class="link" href="https://www.credly.com/badges/b2231254-9a97-49aa-8c9c-cd6a80911159/linked_in_profile" target="_blank" rel="noopener">AWS Certified Cloud Practitioner ↗</a></dd></div>
+        </dl>
       </section>
 
-      <!-- CONTACT -->
-      <section class="scene scene-contact" id="contact" data-shape="einstein" data-hue="200" data-obj="Einstein ring|Usually billions of light-years away|Light from a distant galaxy bent into a ring by the gravity of one in front.|When two galaxies line up, the light between them connects. Let's line up." data-len="1.5">
-        <div class="pin pin-center">
-          <h2 class="giant" data-fx="contact">Let's build.</h2>
-          <p class="status"><i></i>Seeking Summer 2027 internships · graduating Dec 2027</p>
-          <div class="cta-row">
-            <a class="btn" href="mailto:vanshtaneja23@gmail.com">Email me</a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/vansh-taneja-a10746238/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn ghost" href="https://github.com/vanshtaneja23" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <p class="foot">© 2026 Vansh Taneja · Edmonton, AB</p>
-        </div>
+      <section class="panel" id="contact" data-module="contact" style="--c:#5dffa8" hidden>
+        <p class="eyebrow">Module 06 · Beacon</p>
+        <h2>Let's build.</h2>
+        <p class="why">The beacon blinks in time with the pulsar, always transmitting. Send a signal back.</p>
+        <p class="status"><i></i>Seeking Summer 2027 internships · graduating Dec 2027</p>
+        <p class="cta-row">
+          <a class="btn" href="mailto:vanshtaneja23@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/vansh-taneja-a10746238/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/vanshtaneja23" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p class="foot">© 2026 Vansh Taneja · Edmonton, AB</p>
       </section>
+
+      <section class="panel" id="pulsar" data-module="pulsar" style="--c:#a9c8ff" hidden>
+        <p class="eyebrow">Off-station · ~1,000 light-years away</p>
+        <h2>Vela Pulsar</h2>
+        <p class="why">A neutron star the size of a city, spinning 11 times a second (slowed 34× here). Its pulses arrive on time, every time.</p>
+        <p class="lede">That's the bar I set for my systems: p99 under 14 ms, no double-counted writes, and pipelines that fail loudly instead of lying.</p>
+      </section>
+
+      <div class="panel-nav" hidden>
+        <button type="button" class="pn-prev" data-step="-1" aria-label="Previous module">←</button>
+        <button type="button" class="pn-back" data-home>Back to orbit</button>
+        <button type="button" class="pn-next" data-step="1" aria-label="Next module">→</button>
+      </div>
     </main>
 
-    <script src="./assets/js/cinema.js"></script>
+    <noscript><p class="noscript">This page needs JavaScript. <a href="./journey.html">Read the simple version.</a></p></noscript>
+
+    <script type="module" src="./assets/js/station.js?v=16"></script>
+    <script>
+      // If the 3D engine can't load (offline, blocked CDN), point to the simple view.
+      setTimeout(function () {
+        if (window.__stationBooted) return;
+        document.querySelector(".boot-status").textContent = "The 3D station couldn't load on this connection.";
+        var b = document.querySelector(".boot-enter");
+        b.disabled = false; b.textContent = "Open the simple version";
+        b.onclick = function () { location.href = "./journey.html"; };
+      }, 12000);
+    </script>
   </body>
 </html>
