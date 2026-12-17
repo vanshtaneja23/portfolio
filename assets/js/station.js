@@ -916,9 +916,16 @@ for (const id in panels) {
   rx.className = "rx"; rx.setAttribute("aria-hidden", "true");
   rx.innerHTML = `<span class="rx-dot"></span><span><b>${id === "pulsar" ? "PSR J0835−4510" : "CH " + n}</b> · ${META[id][1]}</span><span class="rx-sig"><i style="--h:3px"></i><i style="--h:5px"></i><i style="--h:7px"></i><i style="--h:9px"></i><i style="--h:11px"></i></span>`;
   el.prepend(rx);
+  const cue = document.createElement("div");
+  cue.className = "scroll-cue"; cue.setAttribute("aria-hidden", "true");
+  cue.innerHTML = "<span>Scroll for more ↓</span>";
+  el.append(cue);
+  el.addEventListener("scroll", () => markEnd(el), { passive: true });
   el.querySelectorAll(":scope > h2, :scope > .eyebrow").forEach((x) => x.setAttribute("data-decode", ""));
   [...el.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 10)));
 }
+
+function markEnd(el) { el.classList.toggle("at-end", el.scrollTop + el.clientHeight >= el.scrollHeight - 6); }
 
 const GLYPHS = "▖▗▘▙▚▛▜▝▞▟░▒#/\\<>01";
 function decode(el) {
@@ -1010,17 +1017,24 @@ function layout(id) {
   if (!s || !s.g) return;
   const W = innerWidth, H = innerHeight, mob = isMobile(), t2 = 2 * halfTan();
   const sw = SW * s.sc, sh = SH * s.sc;
-  const D = Math.max(sh / ((mob ? 0.66 : 0.8) * t2), sw / ((mob ? 0.92 : 0.9) * t2 * (W / H)));
+  // short landscape screens (phones on their side): use the full band between
+  // the arrows and the top edge, and fit more text per pixel
+  const short = !mob && H < 560;
+  const fill = short ? (H - 76) / H : mob ? 0.66 : 0.8, lift = short ? 28 / H : 0.03;
+  const D = Math.max(sh / (fill * t2), sw / ((mob ? 0.92 : 0.9) * t2 * (W / H)));
   const visH = D * t2;
   const elH = Math.round((sh / visH) * H), elW = Math.round((elH * sw) / sh);
-  s.el.style.width = elW + "px"; s.el.style.height = elH + "px";
+  const cssH = short ? Math.max(elH, 400) : elH, cssW = Math.round((cssH * sw) / sh);
+  s.el.style.width = cssW + "px"; s.el.style.height = cssH + "px";
+  body.classList.toggle("short", short);
   const Sc = s.g.getWorldPosition(V()).addScaledVector(s.n, 0.125 * s.sc);
-  const yoff = 0.03 * visH;
+  const yoff = lift * visH;
   s.tgt.copy(Sc).addScaledVector(s.up, -yoff);
   s.cam.copy(s.tgt).addScaledVector(s.n, D);
   s.D = D;
-  s.obj.position.copy(Sc); s.obj.quaternion.copy(s.q); s.obj.scale.setScalar(sh / elH);
-  s.rect = { x: (W - elW) / 2, y: H / 2 - 0.03 * H - elH / 2, w: elW, h: elH };
+  s.obj.position.copy(Sc); s.obj.quaternion.copy(s.q); s.obj.scale.setScalar(sh / cssH);
+  s.rect = { x: (W - elW) / 2, y: H / 2 - lift * H - elH / 2, w: elW, h: elH };
+  markEnd(s.el);
 }
 
 function updateScreens() {
@@ -1039,6 +1053,7 @@ const clamp = THREE.MathUtils.clamp;
 function tuneIn(id) {
   const el = panels[id];
   el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+  markEnd(el);
   sound.arrive();
   if (!reduce) el.querySelectorAll("[data-decode]").forEach(decode);
 }
@@ -1094,7 +1109,47 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") home();
   if (current && e.key === "ArrowRight") step(1);
   if (current && e.key === "ArrowLeft") step(-1);
+  const el = openScreen();
+  const by = { ArrowDown: 70, ArrowUp: -70, PageDown: 0.85, PageUp: -0.85, " ": 0.85 }[e.key];
+  if (el && by && !e.target.closest?.("a, button")) {
+    e.preventDefault();
+    el.scrollBy({ top: Math.abs(by) < 1 ? by * el.clientHeight : by, behavior: reduce ? "auto" : "smooth" });
+  }
 });
+
+/* ------------------------------------------------------- screen scrolling */
+// The open screen lives inside a CSS 3D transform, and iOS Safari won't
+// scroll an overflow box there natively. Wheel, touch and keys drive it here.
+const glide = { v: 0, y: 0, t: 0, on: false };
+const openScreen = () => (mode === "focus" && current ? panels[current] : null);
+function scrollScreen(px) { const el = openScreen(); if (el) el.scrollTop += px; }
+addEventListener("wheel", (e) => {
+  if (!openScreen()) return;
+  e.preventDefault();
+  glide.v = 0;
+  scrollScreen(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1));
+}, { passive: false });
+addEventListener("touchstart", (e) => {
+  if (!openScreen() || e.touches.length !== 1 || e.target.closest(".panel-nav, .bar")) return;
+  glide.on = true; glide.v = 0; glide.y = e.touches[0].clientY; glide.t = performance.now();
+}, { passive: true });
+addEventListener("touchmove", (e) => {
+  if (!glide.on) return;
+  e.preventDefault();
+  const y = e.touches[0].clientY, now = performance.now(), dy = glide.y - y;
+  scrollScreen(dy);
+  glide.v = glide.v * 0.2 + (dy / Math.max(8, now - glide.t)) * 16.7 * 0.8; // px per 60 fps frame
+  glide.y = y; glide.t = now;
+}, { passive: false });
+addEventListener("touchend", () => { if (glide.on && performance.now() - glide.t > 90) glide.v = 0; glide.on = false; });
+addEventListener("touchcancel", () => { glide.on = false; glide.v = 0; });
+function updateGlide() {
+  if (glide.on || !glide.v) return;
+  if (!openScreen()) { glide.v = 0; return; }
+  scrollScreen(glide.v * dt * 60);
+  glide.v *= Math.pow(0.94, dt * 60);
+  if (Math.abs(glide.v) < 0.25) glide.v = 0;
+}
 
 /* --------------------------------------------------------------- picking */
 const ray = new THREE.Raycaster();
@@ -1269,6 +1324,7 @@ function frame() {
   updatePulsar();
   if (built) animateStation();
 
+  updateGlide();
   if (mode === "orbit" || mode === "boot") {
     if (!pointer.down && !reduce) orbit.sway += dt * 0.09;
     orbit.theta += (orbit.tTheta - orbit.theta) * ez(0.06);
@@ -1326,8 +1382,9 @@ function enter() {
   sound.start();
   body.classList.add("entered");
   $(".boot").classList.add("gone");
-  const p = V(), tt = V();
-  orbitPose(p, tt);
+  // aim with the 42° lens the flight lands on, or the camera snaps when the warp ends
+  const p = V(), tt = V(), warp = camera.fov;
+  camera.fov = 42; orbitPose(p, tt); camera.fov = warp;
   fly.intro = true;
   flyTo(p, tt, 3.6, () => {
     fly.intro = false;

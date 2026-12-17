@@ -180,9 +180,24 @@ body.focused .dock { opacity: 0; transform: translate(-50%, 20px); pointer-event
 }
 .panel:focus { outline: none; }
 /* the page writes itself onto the screen once the camera settles */
-.panel > :not(.rx) { opacity: 0; }
-.panel.on > :not(.rx) { animation: rowIn 0.5s var(--ease) both; animation-delay: calc(0.08s + var(--i, 0) * 0.05s); }
+.panel > :not(.rx, .scroll-cue) { opacity: 0; }
+.panel.on > :not(.rx, .scroll-cue) { animation: rowIn 0.5s var(--ease) both; animation-delay: calc(0.08s + var(--i, 0) * 0.05s); }
 @keyframes rowIn { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* "more below" cue: pinned to the screen's bottom edge until you reach the end */
+.scroll-cue {
+  position: sticky; bottom: -40px; height: 0; margin: 0 -32px; pointer-events: none;
+  opacity: 0; transition: opacity 0.4s;
+}
+.panel.on .scroll-cue { opacity: 1; transition-delay: 0.9s; }
+.panel.at-end .scroll-cue { opacity: 0; transition-delay: 0s; }
+.scroll-cue::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, #04060a 78%); }
+.scroll-cue span {
+  position: absolute; left: 0; right: 0; bottom: 14px; text-align: center;
+  font: 500 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c);
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge { 50% { transform: translateY(4px); } }
 
 /* receiver strip: the signal bars kick on every pulsar pulse */
 .rx {
@@ -301,11 +316,17 @@ body.focused .panel-nav { opacity: 1; visibility: visible; pointer-events: auto;
   body.focused .dock { transform: translateY(20px); }
   .panel { padding: 0 20px 28px; }
   .rx { margin: 0 -20px 18px; padding: 12px 20px; }
+  .scroll-cue { margin: 0 -20px; bottom: -28px; }
   .panel h2 { font-size: 52px; }
   .why { font-size: 18px; }
   .panel-nav { left: 8px; right: 8px; width: auto; transform: none; bottom: max(14px, env(safe-area-inset-bottom)); }
   .meta div { grid-template-columns: 1fr; gap: 2px; }
 }
+/* phones on their side: the open screen gets the full height */
+body.short.focused .bar { opacity: 0; transition: opacity 0.4s; }
+body.short.focused .bar > * { pointer-events: none; }
+body.short .panel-nav { bottom: 10px; }
+body.short .panel-nav button { padding: 9px 16px; }
 @keyframes riseM { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
